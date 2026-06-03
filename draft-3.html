@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Intelligence Platform · Dermacal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&family=DM+Sans:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --purple:#7B5EA7;--blue:#4A90D9;--teal:#1D9E75;--amber:#C47B2A;--red:#A0344B;
+  --grad:linear-gradient(135deg,#7B5EA7,#4A90D9);
+  --border:#DDDAD6;--border-l:#ECEAE6;--bg:#fff;--sidebar-bg:#F9F8F6;
+  --text:#111111;--text-mid:#3D3D3D;--text-muted:#555555;--text-label:#666666;
+  --ga-bg:#DCF2EA;--ga-text:#0E6640;--gb-bg:#DDEEFF;--gb-text:#1A4F8C;
+  --gc-bg:#FDECD6;--gc-text:#7A4210;--gd-bg:#FCE4E8;--gd-text:#7A1E2E;
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'DM Sans',sans-serif;font-weight:400;color:var(--text);background:var(--bg);display:flex;flex-direction:column;font-size:13px;line-height:1.5;}
+
+/* TOPBAR */
+.topbar{height:46px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;flex-shrink:0;}
+.wordmark{display:flex;align-items:baseline;gap:10px;}
+.wordmark-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:22px;color:var(--text);letter-spacing:-.01em;}
+.wordmark-sep{font-size:13px;color:#ccc;}
+.wordmark-copy{font-size:11px;font-weight:400;color:#999;margin-left:6px;}
+
+/* APP BODY */
+.app-body{display:flex;flex:1;overflow:hidden;}
+
+/* SIDEBAR */
+.sidebar{width:208px;border-right:1px solid var(--border);background:var(--sidebar-bg);display:flex;flex-direction:column;flex-shrink:0;padding:1.25rem 0;}
+.sb-section{padding:0 1rem 1.1rem;border-bottom:1px solid var(--border-l);margin-bottom:1.1rem;}
+.sb-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.sb-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);margin-bottom:.55rem;display:block;}
+.brand-select{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 26px 5px 9px;width:100%;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;}
+.brand-select:focus{outline:2px solid var(--purple);outline-offset:1px;}
+.market-pills{display:flex;flex-wrap:wrap;gap:5px;}
+.market-pill{font-size:11px;padding:4px 10px;border-radius:20px;cursor:pointer;border:1px solid var(--border);color:var(--text-muted);background:var(--bg);transition:all .15s;user-select:none;}
+.market-pill:focus{outline:2px solid var(--purple);outline-offset:1px;}
+.market-pill.on{background:#EDE6F7;border-color:rgba(123,94,167,.4);color:#4A2680;}
+.market-pill.on:hover{background:#E4DAF5;}
+.market-pill:not(.on):hover{background:var(--sidebar-bg);}
+.period-val{font-size:13px;color:var(--text);}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+
+/* SURFACE TABS */
+.surface-tabs{height:42px;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;padding:0 1.25rem;gap:0;flex-shrink:0;}
+.stab{font-size:12px;font-weight:400;padding:0 14px 10px;border:none;background:none;color:var(--text-label);cursor:pointer;position:relative;transition:color .15s;white-space:nowrap;font-family:'DM Sans',sans-serif;}
+.stab:focus{outline:2px solid var(--purple);outline-offset:-2px;border-radius:3px;}
+.stab.on{color:var(--text);font-weight:500;}
+.stab.on::after{content:'';position:absolute;bottom:0;left:14px;right:14px;height:2px;background:var(--grad);}
+
+/* TAB 1 chrome */
+.col-headers{display:flex;border-bottom:1px solid var(--border-l);flex-shrink:0;}
+.col-h-left{width:288px;flex-shrink:0;padding:.5rem 1rem;border-right:1px solid var(--border-l);}
+.col-h-right{flex:1;padding:.5rem 1.25rem;}
+.col-h-text{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);}
+.view-toggle{height:36px;border-bottom:1px solid var(--border-l);display:flex;align-items:center;padding:0 1.25rem;gap:4px;flex-shrink:0;}
+.vtab{font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid transparent;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;color:var(--text-label);background:none;}
+.vtab:focus{outline:2px solid var(--purple);outline-offset:1px;}
+.vtab.on{background:#EDE6F7;border-color:rgba(123,94,167,.3);color:#4A2680;font-weight:500;}
+.vtab:not(.on):hover{background:var(--sidebar-bg);color:var(--text-muted);}
+.content-row{flex:1;display:flex;overflow:hidden;}
+
+/* ASSET PANEL */
+.asset-panel{width:288px;border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
+.asset-item{padding:.85rem 1rem;border-bottom:1px solid var(--border-l);cursor:pointer;transition:background .1s;position:relative;}
+.asset-item:hover{background:rgba(123,94,167,.025);}
+.asset-item:focus{outline:2px solid var(--purple);outline-offset:-2px;}
+.asset-item.sel{background:rgba(123,94,167,.05);}
+.asset-item.sel::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);height:48%;width:2px;background:var(--grad);}
+.ga{background:var(--ga-bg);color:var(--ga-text);}
+.gb{background:var(--gb-bg);color:var(--gb-text);}
+.gc{background:var(--gc-bg);color:var(--gc-text);}
+.gd{background:var(--gd-bg);color:var(--gd-text);}
+.ai-row{display:flex;align-items:center;gap:9px;}
+.ai-thumb-wrap{position:relative;flex-shrink:0;}
+.ai-thumb{width:40px;height:56px;border-radius:5px;overflow:hidden;border:1px solid var(--border-l);}
+.ai-thumb-badge{position:absolute;bottom:-3px;left:-3px;width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.18);}
+.ai-info{flex:1;min-width:0;}
+.ai-name{font-size:12.5px;font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:.3rem;}
+.ai-meta{display:flex;align-items:center;gap:5px;}
+.tpill{font-size:9px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:2px 6px;border-radius:4px;}
+.tugc{background:#EDE6F7;color:#4A2680;}
+.tpol{background:var(--ga-bg);color:var(--ga-text);}
+.mkt{font-size:10px;color:var(--text-muted);}
+.vchip{margin-left:auto;font-size:9px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;padding:2px 7px;border-radius:20px;}
+.vc-scale{background:var(--ga-bg);color:var(--ga-text);}
+.vc-iterate{background:var(--gb-bg);color:var(--gb-text);}
+.vc-diagnose{background:var(--gc-bg);color:var(--gc-text);}
+.vc-kill{background:var(--gd-bg);color:var(--gd-text);}
+
+/* DIAGNOSIS PANEL */
+.diag-panel{flex:1;min-height:0;overflow-y:auto;padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:1rem;}
+.diag-asset-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);margin-bottom:.3rem;}
+.diag-asset-name{font-size:16px;font-weight:500;color:var(--text);line-height:1.25;margin-bottom:.4rem;}
+.diag-asset-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.asset-id-tag{font-size:10px;color:var(--text-label);}
+.grad-line{height:1px;background:linear-gradient(90deg,rgba(123,94,167,.2),rgba(74,144,217,.15),transparent);flex-shrink:0;}
+.verdict-block{border:1px solid rgba(123,94,167,.2);border-left:3px solid var(--purple);border-radius:10px;padding:1rem 1.1rem;background:rgba(123,94,167,.025);}
+.verdict-top{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:.7rem;}
+.verdict-grade-area{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;}
+.grade-lg{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;}
+.grade-lg-label{font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--text-label);}
+.verdict-main{flex:1;}
+.verdict-action-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--purple);margin-bottom:.35rem;}
+.verdict-action-text{font-size:13px;color:var(--text-mid);line-height:1.65;}
+.verdict-action-text strong{font-weight:500;color:var(--text);}
+.verdict-conf{font-size:11px;color:var(--text-label);display:flex;align-items:center;gap:6px;padding-top:.6rem;border-top:1px solid var(--border-l);}
+.conf-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.cd-high{background:var(--purple);}
+.cd-med{background:var(--amber);}
+.cd-low{background:#aaa;}
+.conf-label{font-weight:500;}
+.cl-high{color:var(--purple);}
+.cl-med{color:var(--amber);}
+.cl-low{color:#888;}
+.section-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);margin-bottom:.65rem;}
+.metrics-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;}
+.mcell{border:1px solid var(--border);border-radius:9px;padding:.65rem .75rem;position:relative;overflow:hidden;transition:border-color .15s;}
+.mcell:hover{border-color:rgba(123,94,167,.35);}
+.mcell.above{border-color:rgba(14,102,64,.3);}
+.mcell.below{border-color:rgba(122,30,46,.25);}
+.mcell::before{content:'';position:absolute;inset:0;border-radius:9px;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .18s;pointer-events:none;}
+.mcell:hover::before{opacity:.5;}
+.m-label{font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--text-label);margin-bottom:.3rem;}
+.m-val{font-size:20px;font-weight:400;color:var(--text);line-height:1;margin-bottom:.2rem;letter-spacing:-.02em;}
+.m-delta{font-size:10px;}
+.dp{color:var(--ga-text);}
+.dn{color:var(--gd-text);}
+.dm{color:var(--gb-text);}
+.m-bar{position:absolute;bottom:0;left:0;height:2px;}
+.m-bar.above{background:linear-gradient(90deg,rgba(14,102,64,.4),rgba(14,102,64,.05));width:78%;}
+.m-bar.below{background:linear-gradient(90deg,rgba(122,30,46,.3),rgba(122,30,46,.04));width:28%;}
+.m-bar.neutral{background:linear-gradient(90deg,rgba(26,79,140,.35),rgba(26,79,140,.04));width:50%;}
+.diag-all-clear{display:flex;flex-direction:column;gap:.5rem;}
+.perf-drivers{border:1px solid var(--border-l);border-radius:8px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.3rem;}
+.pd-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);}
+.pd-finding{font-size:12.5px;color:var(--text-mid);line-height:1.6;}
+.pd-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:.35rem;}
+.pd-tag{font-size:10px;color:var(--text-muted);background:var(--sidebar-bg);border:1px solid var(--border-l);border-radius:20px;padding:2px 9px;}
+.diag-clear-line{font-size:11px;color:var(--text-label);display:flex;align-items:center;gap:6px;padding:.4rem 0;}
+.check-icon{width:14px;height:14px;border-radius:50%;background:var(--ga-bg);color:var(--ga-text);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;flex-shrink:0;}
+.legs-grid{display:flex;flex-direction:column;gap:7px;}
+.leg-card{border:1px solid var(--border);border-radius:9px;padding:.85rem 1rem;}
+.leg-card.flagged{border-color:rgba(196,123,42,.3);}
+.leg-card.suspect{border-color:rgba(122,30,46,.25);}
+.leg-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.45rem;}
+.leg-name{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--text-muted);}
+.leg-status{font-size:9px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;padding:2px 8px;border-radius:20px;}
+.ls-flag{background:var(--gc-bg);color:var(--gc-text);}
+.ls-suspect{background:var(--gd-bg);color:var(--gd-text);}
+.leg-finding{font-size:12px;color:var(--text-mid);line-height:1.65;}
+.leg-finding strong{font-weight:500;color:var(--text);}
+.leg-sub{font-size:10.5px;color:var(--text-label);margin-top:.3rem;line-height:1.5;}
+.legs-pass-summary{font-size:11px;color:var(--text-label);display:flex;align-items:center;gap:6px;padding:.3rem 0;}
+.view-toggle{height:36px;border-bottom:1px solid var(--border-l);display:flex;align-items:center;padding:0 1.25rem;gap:4px;flex-shrink:0;}
+.gbadge{width:24px;height:24px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;}
+.cs-asset-count{font-size:10px;color:var(--text-label);}
+.grade-dist-mini{display:flex;gap:2px;align-items:center;}
+.gdm{width:14px;height:14px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:500;}
+.panel-tabs{display:flex;gap:0;border-bottom:1px solid var(--border-l);margin-bottom:1rem;flex-shrink:0;}
+.ptab{font-size:11px;padding:.4rem .9rem;border:none;background:none;color:var(--text-label);cursor:pointer;position:relative;transition:color .15s;font-family:'DM Sans',sans-serif;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.ptab:focus{outline:2px solid var(--purple);outline-offset:-2px;border-radius:3px;}
+.ptab.on{color:var(--text);font-weight:500;border-bottom-color:var(--purple);}
+.ptab:not(.on):hover{color:var(--text-muted);}
+.track-comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.track-col{border:1px solid var(--border);border-radius:9px;padding:.7rem .85rem;}
+.track-col.absent{opacity:.4;}
+.track-col-head{display:flex;align-items:center;gap:6px;margin-bottom:.55rem;}
+.track-metric-row{display:flex;justify-content:space-between;align-items:center;padding:.18rem 0;border-bottom:1px solid var(--border-l);}
+.track-metric-row:last-child{border-bottom:none;}
+.track-m-label{font-size:10px;color:var(--text-label);}
+.track-m-val{font-size:11px;font-weight:500;color:var(--text);}
+.pattern-section{display:flex;flex-direction:column;gap:7px;}
+.pattern-card{border:1px solid var(--border-l);border-radius:9px;padding:.7rem .85rem;}
+.pattern-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem;}
+.pattern-card-label{font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--text-muted);}
+.pattern-signal{font-size:9px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;padding:2px 7px;border-radius:20px;}
+.ps-strong{background:var(--ga-bg);color:var(--ga-text);}
+.ps-mid{background:var(--gb-bg);color:var(--gb-text);}
+.ps-weak{background:var(--gd-bg);color:var(--gd-text);}
+.pattern-finding{font-size:12px;color:var(--text-mid);line-height:1.65;margin-bottom:.4rem;}
+.pattern-finding strong{font-weight:500;color:var(--text);}
+.pattern-thumbs{display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap;}
+.mini-thumb-wrap{position:relative;flex-shrink:0;}
+.mini-thumb{width:26px;height:38px;border-radius:4px;overflow:hidden;border:1px solid var(--border-l);}
+.mini-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.mini-thumb-badge{position:absolute;bottom:-2px;left:-2px;width:13px;height:13px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:500;border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.15);}
+.cov-section{display:flex;flex-direction:column;gap:10px;}
+.cov-lens{border:1px solid var(--border-l);border-radius:9px;overflow:hidden;}
+.cov-lens-head{padding:.5rem .85rem;border-bottom:1px solid var(--border-l);background:var(--sidebar-bg);display:flex;align-items:center;justify-content:space-between;}
+.cov-lens-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);}
+.cov-grid{padding:.5rem .6rem;gap:4px;display:grid;}
+.cov-mkt-label{font-size:9px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--text-label);text-align:center;padding:.2rem 0;}
+.cov-dim-label{font-size:10px;color:var(--text-muted);display:flex;align-items:center;padding-right:.4rem;line-height:1.3;}
+.cov-cell{border-radius:5px;font-size:9px;font-weight:500;min-height:28px;display:flex;align-items:center;justify-content:center;text-align:center;letter-spacing:.03em;}
+.cc-strong{background:var(--ga-bg);color:var(--ga-text);}
+.cc-mid{background:var(--gb-bg);color:var(--gb-text);}
+.cc-weak{background:var(--gc-bg);color:var(--gc-text);}
+.cc-fail{background:var(--gd-bg);color:var(--gd-text);}
+.cc-gap{background:var(--sidebar-bg);color:#bbb;border:1px dashed var(--border);}
+.cov-persona-key{margin-top:.6rem;padding:.6rem .75rem;background:var(--sidebar-bg);border-radius:8px;border:1px solid var(--border-l);display:flex;flex-direction:column;gap:.3rem;}
+.cov-persona-row{font-size:10.5px;color:var(--text-mid);line-height:1.5;}
+.action-list{display:flex;flex-direction:column;gap:5px;}
+.action-item{font-size:12.5px;color:var(--text-mid);line-height:1.65;padding:.45rem .7rem;border-radius:7px;border-left:2px solid var(--purple);background:rgba(123,94,167,.025);}
+.action-item strong{font-weight:500;color:var(--text);}
+
+/* Surface 1 needs its own flex layout since it wraps content that was previously a direct child of .main */
+#surface-1{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+
+/* ── TAB 2: UGC CAMPAIGN GENERATOR ── */
+.ugc-surface{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+
+.brief-accordion{border-bottom:1px solid var(--border);flex-shrink:0;}
+.brief-collapsed{display:flex;align-items:center;justify-content:space-between;padding:.65rem 1.25rem;cursor:pointer;transition:background .15s;}
+.brief-collapsed:hover{background:var(--sidebar-bg);}
+.brief-collapsed-text{font-size:12px;color:var(--text-muted);}
+.brief-collapsed-text strong{font-weight:500;color:var(--text);}
+.brief-toggle-icon{font-size:11px;color:var(--text-label);transition:transform .2s;}
+.brief-toggle-icon.open{transform:rotate(180deg);}
+.brief-expanded{padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.75rem;background:var(--sidebar-bg);}
+.brief-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);margin-bottom:.3rem;display:block;}
+.brief-textarea{font-family:'DM Sans',sans-serif;font-size:12.5px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.65rem .85rem;width:100%;resize:none;height:80px;line-height:1.6;transition:border-color .15s;}
+.brief-textarea:focus{outline:none;border-color:var(--purple);}
+.brief-controls{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.mode-group{display:flex;align-items:center;gap:.4rem;}
+.mode-label-text{font-size:11px;color:var(--text-label);margin-right:.2rem;}
+.mode-btn{font-size:11px;padding:4px 11px;border-radius:20px;border:1px solid var(--border);cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text-muted);background:var(--bg);transition:all .15s;}
+.mode-btn.on{background:#EDE6F7;border-color:rgba(123,94,167,.4);color:#4A2680;font-weight:500;}
+.mode-btn:not(.on):hover{background:var(--sidebar-bg);}
+.brief-market-group{display:flex;align-items:center;gap:.4rem;}
+.gen-btn{margin-left:auto;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 16px;border-radius:7px;border:none;background:var(--purple);color:#fff;cursor:pointer;transition:background .15s;}
+.gen-btn:hover{background:#6a4f96;}
+.gen-btn:focus{outline:2px solid var(--purple);outline-offset:2px;}
+
+.ugc-content{flex:1;min-height:0;overflow-y:auto;padding:1.25rem 1.5rem;}
+
+/* mode banner */
+.mode-banner{display:flex;align-items:center;gap:.55rem;padding:.5rem .8rem;border-radius:8px;border:1px solid var(--border-l);background:var(--sidebar-bg);margin-bottom:1.1rem;}
+.mode-banner-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--amber);}
+.mode-banner-text{font-size:11px;color:var(--text-muted);line-height:1.5;}
+.mode-banner-text strong{font-weight:500;color:var(--text-mid);}
+
+/* hook map header */
+.hm-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.3rem;}
+.hm-concept-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);}
+.hm-concept-name{font-size:15px;font-weight:500;color:var(--text);margin-bottom:1rem;}
+
+/* branch cards */
+.branch-cards{display:flex;flex-direction:column;gap:.75rem;}
+.branch-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.branch-card.lead{border-color:rgba(123,94,167,.4);border-left:3px solid var(--purple);}
+.branch-head{display:flex;align-items:center;gap:.6rem;padding:.65rem .9rem;border-bottom:1px solid var(--border-l);background:var(--sidebar-bg);}
+.branch-card.lead .branch-head{background:rgba(123,94,167,.04);}
+.branch-type{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);}
+.branch-card.lead .branch-type{color:var(--purple);}
+.lead-badge{font-size:8px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding:2px 7px;border-radius:20px;background:#EDE6F7;color:#4A2680;margin-left:auto;}
+.branch-body{padding:.75rem .9rem;}
+.persona-name{font-size:12.5px;font-weight:500;color:var(--text);margin-bottom:.2rem;}
+.persona-quote{font-size:11.5px;color:var(--text-muted);font-style:italic;margin-bottom:.75rem;line-height:1.5;padding-left:.6rem;border-left:2px solid var(--border);}
+.hook-rows{display:flex;flex-direction:column;gap:.4rem;}
+.hook-row{display:flex;align-items:center;gap:.6rem;padding:.5rem .65rem;border-radius:7px;border:1px solid var(--border-l);cursor:pointer;transition:all .15s;}
+.hook-row:hover{border-color:rgba(123,94,167,.3);background:rgba(123,94,167,.025);}
+.hook-row:focus{outline:2px solid var(--purple);outline-offset:1px;}
+.hook-row.lead-hook{border-color:rgba(123,94,167,.25);background:rgba(123,94,167,.03);}
+.hook-lead-dot{width:6px;height:6px;border-radius:50%;background:var(--purple);flex-shrink:0;}
+.hook-placeholder-dot{width:6px;height:6px;flex-shrink:0;}
+.hook-type{font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;color:var(--text-label);min-width:110px;flex-shrink:0;}
+.hook-line{font-size:12px;color:var(--text-mid);flex:1;line-height:1.4;}
+.hook-conf{font-size:10px;padding:2px 8px;border-radius:20px;flex-shrink:0;}
+.hc-high{background:var(--ga-bg);color:var(--ga-text);}
+.hc-med{background:var(--gb-bg);color:var(--gb-text);}
+.hc-low{background:var(--border-l);color:var(--text-label);}
+.hook-brief-btn{font-size:10px;font-weight:500;color:var(--purple);background:none;border:1px solid rgba(123,94,167,.3);border-radius:5px;padding:3px 9px;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0;transition:all .15s;}
+.hook-brief-btn:hover{background:#EDE6F7;}
+.hook-brief-btn:focus{outline:2px solid var(--purple);outline-offset:1px;}
+.persona-brief-btn{font-size:10px;font-weight:500;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:3px 9px;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0;transition:all .15s;margin-left:auto;margin-top:.5rem;}
+.persona-brief-btn:hover{background:var(--sidebar-bg);border-color:rgba(123,94,167,.3);color:var(--purple);}
+
+/* ── BRIEF ACCORDION UPDATED ── */
+.brief-heading{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:20px;color:var(--text);display:block;margin-bottom:.5rem;}
+.brief-input-prominent{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg);transition:border-color .15s;}
+.brief-input-prominent:focus-within{border-color:var(--purple);}
+.brief-input-prominent .brief-textarea{border:none;border-radius:0;height:88px;}
+.brief-input-prominent .brief-textarea:focus{outline:none;}
+.brief-controls-wrap{display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;}
+.mode-group-vert{display:flex;flex-direction:column;gap:.35rem;}
+.mode-desc{font-size:11px;color:var(--text-muted);line-height:1.6;padding:.45rem .65rem;border-radius:7px;border:1px solid var(--border-l);background:var(--sidebar-bg);max-width:380px;}
+.mode-desc strong{font-weight:500;color:var(--text-mid);}
+.brief-market-vert{display:flex;flex-direction:column;gap:.35rem;}
+.gen-btn-wrap{margin-left:auto;align-self:flex-end;}
+
+/* ── TREE NODE MAP ── */
+.tree-container{padding:1rem 1.5rem 1.5rem;overflow-x:auto;}
+.tree-concept-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:0;}
+.tree-concept-wrap::after{content:'';display:block;width:1px;height:20px;background:var(--border);}
+.tree-concept-box{border:1px solid rgba(123,94,167,.3);border-radius:12px;padding:.6rem 2rem;background:rgba(123,94,167,.03);display:inline-flex;flex-direction:column;align-items:center;gap:.15rem;}
+.tree-concept-sublabel{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);}
+.tree-concept-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--text);line-height:1.2;}
+.tree-branch-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px;position:relative;padding-top:20px;min-width:660px;}
+.tree-branch-row::before{content:'';position:absolute;top:0;left:calc(100%/6);width:calc(100%/3*2);height:1px;background:var(--border);}
+.tree-branch-col{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;}
+.tree-branch-col::before{content:'';position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:1px;height:20px;background:var(--border);}
+.tree-branch-pill{border:1px solid var(--border);border-radius:20px;padding:4px 14px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--text-muted);background:var(--bg);white-space:nowrap;position:relative;z-index:1;}
+.tree-branch-col.lead .tree-branch-pill{background:#EDE6F7;border-color:rgba(123,94,167,.4);color:#4A2680;}
+.tree-v-conn{width:1px;flex-shrink:0;background:var(--border);height:12px;}
+.tree-persona-box{width:100%;border:1px solid var(--border);border-radius:10px 10px 0 0;overflow:hidden;}
+.tree-branch-col.lead .tree-persona-box{border-color:rgba(123,94,167,.35);border-left:3px solid var(--purple);}
+.tree-persona-head{padding:.5rem .75rem;background:var(--sidebar-bg);border-bottom:1px solid var(--border-l);}
+.tree-persona-name{font-size:12px;font-weight:500;color:var(--text);margin-bottom:.25rem;display:flex;align-items:center;gap:.4rem;}
+.tree-persona-quote{font-size:10.5px;color:var(--text-muted);font-style:italic;line-height:1.5;padding-left:.5rem;border-left:2px solid var(--border-l);}
+.tree-hook-list{width:100%;display:flex;flex-direction:column;border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;overflow:hidden;}
+.tree-branch-col.lead .tree-hook-list{border-color:rgba(123,94,167,.35);border-left:3px solid rgba(123,94,167,.2);}
+.tree-hook-row{display:flex;align-items:center;gap:.45rem;padding:.45rem .65rem;border-bottom:1px solid var(--border-l);cursor:pointer;transition:background .15s;}
+.tree-hook-row:last-child{border-bottom:none;}
+.tree-hook-row:hover{background:rgba(123,94,167,.03);}
+.tree-hook-row:focus{outline:2px solid var(--purple);outline-offset:-2px;}
+.tree-hook-row.lead-hook{background:rgba(123,94,167,.035);}
+.tree-hook-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.thd-lead{background:var(--purple);}
+.thd-other{background:var(--border);}
+.tree-hook-type{font-size:9px;letter-spacing:.05em;text-transform:uppercase;font-weight:500;color:var(--text-label);min-width:92px;flex-shrink:0;}
+.tree-hook-line{font-size:11px;color:var(--text-mid);flex:1;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.tree-hook-conf{font-size:9px;font-weight:500;padding:1px 6px;border-radius:20px;flex-shrink:0;}
+.tree-hook-brief-btn{font-size:9px;font-weight:500;color:var(--purple);background:none;border:1px solid rgba(123,94,167,.3);border-radius:4px;padding:2px 7px;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0;opacity:0;transition:opacity .15s;}
+.tree-hook-row:hover .tree-hook-brief-btn,.tree-hook-row:focus .tree-hook-brief-btn{opacity:1;}
+.tree-hook-brief-btn:hover{background:#EDE6F7;}
+
+/* ── CREATOR BRIEF VIEW ── */
+.creator-brief-view{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.cb-breadcrumb{display:flex;align-items:center;gap:.4rem;padding:.55rem 1.25rem;border-bottom:1px solid var(--border-l);flex-shrink:0;background:var(--sidebar-bg);}
+.cb-bc-link{font-size:11px;color:var(--purple);cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;padding:0;transition:opacity .15s;}
+.cb-bc-link:hover{opacity:.7;}
+.cb-bc-link:focus{outline:2px solid var(--purple);outline-offset:1px;border-radius:2px;}
+.cb-bc-sep{font-size:11px;color:var(--border);}
+.cb-bc-current{font-size:11px;color:var(--text-muted);}
+.cb-content{flex:1;min-height:0;overflow-y:auto;padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:1.1rem;}
+.cb-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.cb-title{font-size:15px;font-weight:500;color:var(--text);line-height:1.3;}
+.cb-meta{display:flex;align-items:center;gap:6px;margin-top:.3rem;flex-wrap:wrap;}
+.hook-type-pill{font-size:9px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:2px 8px;border-radius:4px;background:#EDE6F7;color:#4A2680;}
+/* Flat brief fields — no section boxes */
+.cb-block{display:flex;flex-direction:column;gap:.35rem;}
+.cb-block-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);}
+.cb-hook-line{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--text);line-height:1.35;}
+.cb-narrative{font-size:12px;color:var(--text-muted);line-height:1.6;padding-top:.1rem;}
+.cb-field-val{font-size:12.5px;color:var(--text-mid);line-height:1.65;}
+.cb-field-val strong{font-weight:500;color:var(--text);}
+.cb-inline-row{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.cb-inline-col{flex:1;min-width:180px;display:flex;flex-direction:column;gap:.3rem;}
+.grad-line{height:1px;background:linear-gradient(90deg,rgba(123,94,167,.2),rgba(74,144,217,.15),transparent);flex-shrink:0;}
+.quote-block{border-left:2px solid var(--border-l);padding:.3rem 0 .3rem .75rem;}
+.quote-text{font-size:12.5px;color:var(--text-mid);font-style:italic;line-height:1.6;}
+.quote-source{font-size:10px;color:var(--text-label);margin-top:.2rem;}
+.quotes-list{display:flex;flex-direction:column;gap:.6rem;}
+.cb-eval-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding-top:.2rem;}
+.cb-rights-flag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;background:var(--gc-bg);color:var(--gc-text);}
+.eval-score{font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;}
+.es-pass{background:var(--ga-bg);color:var(--ga-text);}
+.es-warn{background:var(--gc-bg);color:var(--gc-text);}
+/* kept for legacy compat */
+.brief-field-val{font-size:12.5px;color:var(--text-mid);line-height:1.65;}
+.brief-field-val strong{font-weight:500;color:var(--text);}
+
+/* script section */
+.script-section{border:1px solid var(--border-l);border-radius:9px;overflow:hidden;}
+.script-head{padding:.6rem .85rem;background:var(--sidebar-bg);border-bottom:1px solid var(--border-l);display:flex;align-items:center;justify-content:space-between;}
+.script-head-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);}
+.structure-select{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--text-mid);background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:3px 22px 3px 8px;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;}
+.structure-select:focus{outline:2px solid var(--purple);outline-offset:1px;}
+.script-body{padding:.85rem;}
+.script-block{display:flex;flex-direction:column;gap:.6rem;}
+.script-beat{border-left:2px solid var(--border);padding:.4rem 0 .4rem .75rem;}
+.script-beat.hook-beat{border-left-color:var(--purple);}
+.script-beat-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);margin-bottom:.2rem;}
+.script-beat.hook-beat .script-beat-label{color:var(--purple);}
+.script-beat-text{font-size:12.5px;color:var(--text-mid);line-height:1.7;}
+.script-beat-note{font-size:10.5px;color:var(--text-label);margin-top:.2rem;font-style:italic;}
+
+/* ── TAB 3: ASK THE DATA ── */
+.atd-surface{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.atd-context-bar{display:flex;align-items:center;gap:.5rem;padding:.55rem 1.25rem;border-bottom:1px solid var(--border-l);flex-shrink:0;background:var(--sidebar-bg);}
+.atd-ctx-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-label);margin-right:.3rem;}
+.ctx-chip{font-size:10px;font-weight:500;padding:2px 9px;border-radius:20px;background:#EDE6F7;color:#4A2680;border:1px solid rgba(123,94,167,.2);}
+.atd-messages{flex:1;min-height:0;overflow-y:auto;padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:1rem;}
+.atd-msg-user{align-self:flex-end;max-width:70%;}
+.atd-msg-user .msg-bubble{background:var(--purple);color:#fff;border-radius:12px 12px 4px 12px;padding:.6rem .9rem;font-size:13px;line-height:1.6;}
+.atd-msg-system{align-self:stretch;}
+.atd-msg-system .msg-card{border:1px solid var(--border-l);border-radius:10px;overflow:hidden;}
+.msg-card-head{display:flex;align-items:center;gap:.5rem;padding:.5rem .85rem;background:var(--sidebar-bg);border-bottom:1px solid var(--border-l);}
+.msg-conf-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.msg-conf-label{font-size:10px;font-weight:500;}
+.msg-data-gap{font-size:10px;color:var(--amber);font-weight:500;margin-left:auto;display:flex;align-items:center;gap:4px;}
+.msg-body{padding:.8rem .85rem;display:flex;flex-direction:column;gap:.55rem;}
+.msg-answer{font-size:13px;color:var(--text-mid);line-height:1.7;}
+.msg-answer strong{font-weight:500;color:var(--text);}
+.msg-finding-cards{display:flex;flex-direction:column;gap:.4rem;margin-top:.2rem;}
+.msg-finding{font-size:12px;color:var(--text-mid);padding:.45rem .7rem;border-left:2px solid var(--border-l);line-height:1.6;}
+.msg-finding.supported{border-left-color:var(--teal);}
+.msg-finding.inferred{border-left-color:var(--amber);}
+.msg-gap-note{font-size:11px;color:var(--amber);display:flex;align-items:flex-start;gap:.4rem;padding:.4rem .65rem;border-radius:7px;border:1px solid rgba(196,123,42,.2);background:rgba(196,123,42,.04);}
+.msg-gap-icon{flex-shrink:0;margin-top:1px;}
+.atd-input-area{border-top:1px solid var(--border);padding:.85rem 1.25rem;flex-shrink:0;background:var(--bg);}
+.atd-input-row{display:flex;align-items:flex-end;gap:.65rem;}
+.atd-textarea{flex:1;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:.6rem .85rem;resize:none;height:44px;max-height:120px;line-height:1.5;transition:border-color .15s;}
+.atd-textarea:focus{outline:none;border-color:var(--purple);}
+.atd-send-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:8px 16px;border-radius:7px;border:none;background:var(--purple);color:#fff;cursor:pointer;transition:background .15s;white-space:nowrap;flex-shrink:0;height:44px;}
+.atd-send-btn:hover{background:#6a4f96;}
+.atd-send-btn:focus{outline:2px solid var(--purple);outline-offset:2px;}
+.atd-hint{font-size:10.5px;color:var(--text-label);margin-top:.45rem;}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:#ccc;}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;}}
+</style>
+</head>
+<body>
+
+<header class="topbar" role="banner">
+  <div class="wordmark">
+    <span class="wordmark-name">Creative Intelligence Platform</span>
+    <span class="wordmark-sep">·</span>
+    <span class="wordmark-copy">© Erin Floyd</span>
+  </div>
+</header>
+
+<div class="app-body">
+
+  <aside class="sidebar" aria-label="Analysis context">
+    <div class="sb-section">
+      <label class="sb-label" for="brand-select">Brand</label>
+      <select id="brand-select" class="brand-select"><option>Dermacal</option></select>
+    </div>
+    <div class="sb-section">
+      <span class="sb-label" id="markets-label">Markets</span>
+      <div class="market-pills" role="group" aria-labelledby="markets-label">
+        <button class="market-pill on" aria-pressed="true" onclick="toggleMarket(this)">GB</button>
+        <button class="market-pill on" aria-pressed="true" onclick="toggleMarket(this)">US</button>
+        <button class="market-pill on" aria-pressed="true" onclick="toggleMarket(this)">DE</button>
+      </div>
+    </div>
+    <div class="sb-section">
+      <span class="sb-label">Period</span>
+      <span class="period-val">H1 2026</span>
+    </div>
+  </aside>
+
+  <main class="main" role="main">
+
+    <nav class="surface-tabs" aria-label="Analysis surfaces">
+      <button class="stab on" id="stab-1" onclick="switchSurface(1)" aria-current="page">Creative Analysis</button>
+      <button class="stab" id="stab-2" onclick="switchSurface(2)">UGC Campaign Generator</button>
+      <button class="stab" id="stab-3" onclick="switchSurface(3)">Ask the Data</button>
+    </nav>
+
+    <!-- TAB 1: CREATIVE ANALYSIS -->
+    <div id="surface-1">
+      <div class="view-toggle">
+        <button class="vtab on" id="vt-asset" onclick="switchView('asset')" aria-pressed="true">Asset view</button>
+        <button class="vtab" id="vt-campaign" onclick="switchView('campaign')" aria-pressed="false">Campaign view</button>
+      </div>
+      <div class="col-headers" aria-hidden="true">
+        <div class="col-h-left"><span class="col-h-text" id="col-h-left-text">Assets</span></div>
+        <div class="col-h-right"><span class="col-h-text">Analysis &amp; Recommended Actions</span></div>
+      </div>
+      <div class="content-row" id="asset-view">
+        <section class="asset-panel" aria-label="Asset list">
+          <div class="asset-item sel" role="button" tabindex="0" onclick="selectAsset(this,'a1')" onkeydown="keySelect(event,this,'a1')" aria-selected="true" data-market="GB">
+            <div class="ai-row"><div class="ai-thumb-wrap"><div class="ai-thumb"><img src="thumb_a1_journey_back.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div><span class="ai-thumb-badge ga">A</span></div><div class="ai-info"><div class="ai-name">'My rosacea journey'</div><div class="ai-meta"><span class="tpill tugc">UGC</span><span class="mkt">GB</span><span class="vchip vc-scale">Scale</span></div></div></div>
+          </div>
+          <div class="asset-item" role="button" tabindex="0" onclick="selectAsset(this,'a5')" onkeydown="keySelect(event,this,'a5')" aria-selected="false" data-market="US">
+            <div class="ai-row"><div class="ai-thumb-wrap"><div class="ai-thumb"><img src="thumb_a5_before_after.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div><span class="ai-thumb-badge ga">A</span></div><div class="ai-info"><div class="ai-name">'Before &amp; After'</div><div class="ai-meta"><span class="tpill tugc">UGC</span><span class="mkt">US</span><span class="vchip vc-scale">Scale</span></div></div></div>
+          </div>
+          <div class="asset-item" role="button" tabindex="0" onclick="selectAsset(this,'a2')" onkeydown="keySelect(event,this,'a2')" aria-selected="false" data-market="GB">
+            <div class="ai-row"><div class="ai-thumb-wrap"><div class="ai-thumb"><img src="thumb_a2_product_demo.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div><span class="ai-thumb-badge gb">B</span></div><div class="ai-info"><div class="ai-name">'Product Demo :30'</div><div class="ai-meta"><span class="tpill tpol">Polished</span><span class="mkt">GB</span><span class="vchip vc-iterate">Iterate</span></div></div></div>
+          </div>
+          <div class="asset-item" role="button" tabindex="0" onclick="selectAsset(this,'a3')" onkeydown="keySelect(event,this,'a3')" aria-selected="false" data-market="GB">
+            <div class="ai-row"><div class="ai-thumb-wrap"><div class="ai-thumb"><img src="thumb_a3_pharmacist.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div><span class="ai-thumb-badge gc">C</span></div><div class="ai-info"><div class="ai-name">'Pharmacist Recommends'</div><div class="ai-meta"><span class="tpill tugc">UGC</span><span class="mkt">GB</span><span class="vchip vc-diagnose">Diagnose</span></div></div></div>
+          </div>
+          <div class="asset-item" role="button" tabindex="0" onclick="selectAsset(this,'a4')" onkeydown="keySelect(event,this,'a4')" aria-selected="false" data-market="DE">
+            <div class="ai-row"><div class="ai-thumb-wrap"><div class="ai-thumb"><img src="thumb_a4_range_overview.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div><span class="ai-thumb-badge gd">D</span></div><div class="ai-info"><div class="ai-name">'Range Overview'</div><div class="ai-meta"><span class="tpill tpol">Polished</span><span class="mkt">DE</span><span class="vchip vc-kill">Kill</span></div></div></div>
+          </div>
+        </section>
+        <section class="diag-panel" id="diag-panel" aria-label="Ad-level analysis" aria-live="polite"></section>
+      </div>
+      <div class="content-row" id="campaign-view" style="display:none;">
+        <section class="asset-panel" aria-label="Ad-set list">
+          <div class="asset-item sel" role="button" tabindex="0" onclick="selectCampaign(this,'cs1')" onkeydown="keySelectCampaign(event,this,'cs1')" aria-selected="true" data-market="GB">
+            <div class="ai-row"><div class="ai-info"><div class="ai-name">'Rosacea Awareness'</div><div class="ai-meta"><span class="mkt">GB</span><span class="cs-asset-count">3 assets</span><div class="grade-dist-mini"><span class="gdm ga">A</span><span class="gdm gb">B</span><span class="gdm gc">C</span></div></div></div></div>
+          </div>
+          <div class="asset-item" role="button" tabindex="0" onclick="selectCampaign(this,'cs2')" onkeydown="keySelectCampaign(event,this,'cs2')" aria-selected="false" data-market="US">
+            <div class="ai-row"><div class="ai-info"><div class="ai-name">'Skin Recovery'</div><div class="ai-meta"><span class="mkt">US</span><span class="cs-asset-count">1 asset</span><div class="grade-dist-mini"><span class="gdm ga">A</span></div></div></div></div>
+          </div>
+          <div class="asset-item" role="button" tabindex="0" onclick="selectCampaign(this,'cs3')" onkeydown="keySelectCampaign(event,this,'cs3')" aria-selected="false" data-market="DE">
+            <div class="ai-row"><div class="ai-info"><div class="ai-name">'Range Launch'</div><div class="ai-meta"><span class="mkt">DE</span><span class="cs-asset-count">1 asset</span><div class="grade-dist-mini"><span class="gdm gd">D</span></div></div></div></div>
+          </div>
+        </section>
+        <section class="diag-panel" id="campaign-diag-panel" aria-label="Ad-set analysis" aria-live="polite"></section>
+      </div>
+    </div>
+
+    <!-- TAB 2: UGC CAMPAIGN GENERATOR -->
+    <div id="surface-2" style="display:none;" class="ugc-surface">
+
+      <!-- BRIEF ACCORDION -->
+      <div class="brief-accordion" id="brief-accordion">
+        <div class="brief-collapsed" id="brief-toggle" onclick="toggleBrief()" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBrief();}">
+          <span class="brief-collapsed-text" id="brief-summary-text">Campaign brief <span style="color:var(--text-label)">— click to add</span></span>
+          <span class="brief-toggle-icon" id="brief-toggle-icon">▾</span>
+        </div>
+        <div class="brief-expanded" id="brief-expanded" style="display:none;">
+          <label class="brief-heading" for="brief-input">Campaign brief</label>
+          <div class="brief-input-prominent">
+            <textarea class="brief-textarea" id="brief-input" placeholder="Paste your campaign brief here — objectives, audience, market, any strategic context…" oninput="updateBriefSummary()"></textarea>
+          </div>
+          <div class="brief-controls-wrap">
+            <div class="mode-group-vert" role="group" aria-label="Generation mode">
+              <span class="mode-label-text">Mode</span>
+              <div style="display:flex;gap:.4rem;">
+                <button class="mode-btn on" id="mode-evidence" onclick="setMode('evidence')" aria-pressed="true">Persona-based</button>
+                <button class="mode-btn" id="mode-data" onclick="setMode('data')" aria-pressed="false">Data- &amp; Persona-based</button>
+              </div>
+              <div class="mode-desc" id="mode-desc-evidence"><strong>Persona-based</strong> — grounded in persona profiles, consumer research, and brand knowledge. No campaign performance data required. Confidence reflects evidence strength, not a performance forecast.</div>
+              <div class="mode-desc" id="mode-desc-data" style="display:none;"><strong>Data- &amp; Persona-based</strong> — all of the above plus confirmed campaign performance patterns and creative tags. Confidence is performance-backed. Requires ingested campaign data.</div>
+            </div>
+            <div class="brief-market-vert" role="group" aria-label="Target market">
+              <span class="mode-label-text">Market</span>
+              <div style="display:flex;gap:.4rem;">
+                <button class="mode-btn on" id="bm-GB" onclick="toggleBriefMarket(this,'GB')" aria-pressed="true">GB</button>
+                <button class="mode-btn" id="bm-US" onclick="toggleBriefMarket(this,'US')" aria-pressed="false">US</button>
+                <button class="mode-btn" id="bm-DE" onclick="toggleBriefMarket(this,'DE')" aria-pressed="false">DE</button>
+              </div>
+            </div>
+            <div class="gen-btn-wrap"><button class="gen-btn" onclick="showHookMap()">Generate Hook Map →</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOOK MAP TREE -->
+      <div class="ugc-content" id="ugc-hook-map">
+        <div class="tree-container">
+
+          <!-- Concept node -->
+          <div class="tree-concept-wrap">
+            <div class="tree-concept-box">
+              <span class="tree-concept-sublabel">Hook Map · Dermacal · GB · Persona-based</span>
+              <span class="tree-concept-title">Rosacea Condition Anxiety</span>
+            </div>
+          </div>
+
+          <!-- Three branch columns -->
+          <div class="tree-branch-row" role="list" aria-label="Hook map branches">
+
+            <!-- LEAD: Pain Point -->
+            <div class="tree-branch-col lead" role="listitem">
+              <div class="tree-branch-pill">Pain Point</div>
+              <div class="tree-v-conn"></div>
+              <div class="tree-persona-box">
+                <div class="tree-persona-head">
+                  <div class="tree-persona-name">Embarrassed Avoider <span class="lead-badge">Lead</span></div>
+                  <div class="tree-persona-quote">"I cancel plans when I'm having a flare-up. It's easier than explaining."</div>
+                </div>
+              </div>
+              <div class="tree-hook-list">
+                <div class="tree-hook-row lead-hook" role="button" tabindex="0" onclick="openCreatorBrief('neg-hook-lead')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('neg-hook-lead')}">
+                  <span class="tree-hook-dot thd-lead"></span><span class="tree-hook-type">Negative Hook</span>
+                  <span class="tree-hook-line">"You've been hiding your skin long enough."</span>
+                  <span class="tree-hook-conf hc-high">High</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('aud-callout')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('aud-callout')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Audience Callout</span>
+                  <span class="tree-hook-line">"If you've ever turned down a night out because of your skin…"</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('curio-1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('curio-1')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Curiosity Gap</span>
+                  <span class="tree-hook-line">"The one thing most rosacea advice gets completely wrong."</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('pexp-1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('pexp-1')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Personal Exp.</span>
+                  <span class="tree-hook-line">"I used to check the mirror before every single plan I made."</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('bold-1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('bold-1')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Bold Claim</span>
+                  <span class="tree-hook-line">"You don't have to plan your life around your skin anymore."</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('pat-1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('pat-1')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Pattern Interrupt</span>
+                  <span class="tree-hook-line">"This is what rosacea took from me for three years."</span>
+                  <span class="tree-hook-conf hc-low">Low</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Motivation -->
+            <div class="tree-branch-col" role="listitem">
+              <div class="tree-branch-pill">Motivation</div>
+              <div class="tree-v-conn"></div>
+              <div class="tree-persona-box">
+                <div class="tree-persona-head">
+                  <div class="tree-persona-name">Recovery Seeker</div>
+                  <div class="tree-persona-quote">"I just want to feel confident in my own skin again. I've almost forgotten what that's like."</div>
+                </div>
+              </div>
+              <div class="tree-hook-list">
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('curio-2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('curio-2')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Curiosity Gap</span>
+                  <span class="tree-hook-line">"What 3 months actually looked like for my rosacea."</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('pexp-2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('pexp-2')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Personal Exp.</span>
+                  <span class="tree-hook-line">"The morning I stopped cancelling plans."</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('neg-2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('neg-2')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Negative Hook</span>
+                  <span class="tree-hook-line">"I'd forgotten what confidence felt like. Then this happened."</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('aud-2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('aud-2')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Audience Callout</span>
+                  <span class="tree-hook-line">"To everyone who just wants to feel comfortable in their skin again…"</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('bold-2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('bold-2')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Bold Claim</span>
+                  <span class="tree-hook-line">"You can get your confidence back. Here's what actually works."</span>
+                  <span class="tree-hook-conf hc-low">Low</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('pat-2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('pat-2')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Pattern Interrupt</span>
+                  <span class="tree-hook-line">"8 weeks. The difference I didn't think was possible."</span>
+                  <span class="tree-hook-conf hc-low">Low</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Failed Solution -->
+            <div class="tree-branch-col" role="listitem">
+              <div class="tree-branch-pill">Failed Solution</div>
+              <div class="tree-v-conn"></div>
+              <div class="tree-persona-box">
+                <div class="tree-persona-head">
+                  <div class="tree-persona-name">Repeat Sufferer</div>
+                  <div class="tree-persona-quote">"I've tried everything — GP, pharmacy, five products. Nothing works long-term."</div>
+                </div>
+              </div>
+              <div class="tree-hook-list">
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('neg-3')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('neg-3')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Negative Hook</span>
+                  <span class="tree-hook-line">"I tried 6 different products before I found what actually works."</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('curio-3')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('curio-3')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Curiosity Gap</span>
+                  <span class="tree-hook-line">"Why most rosacea treatments only mask the problem."</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('pexp-3')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('pexp-3')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Personal Exp.</span>
+                  <span class="tree-hook-line">"My GP said it was just stress. It wasn't just stress."</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('aud-3')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('aud-3')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Audience Callout</span>
+                  <span class="tree-hook-line">"If you've been let down by every rosacea treatment you've tried…"</span>
+                  <span class="tree-hook-conf hc-med">Med</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('bold-3')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('bold-3')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Bold Claim</span>
+                  <span class="tree-hook-line">"This is the first thing that treated the cause, not the symptoms."</span>
+                  <span class="tree-hook-conf hc-low">Low</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+                <div class="tree-hook-row" role="button" tabindex="0" onclick="openCreatorBrief('pat-3')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCreatorBrief('pat-3')}">
+                  <span class="tree-hook-dot thd-other"></span><span class="tree-hook-type">Pattern Interrupt</span>
+                  <span class="tree-hook-line">"Everything I tried before this. None of it worked."</span>
+                  <span class="tree-hook-conf hc-low">Low</span><button class="tree-hook-brief-btn" tabindex="-1" aria-hidden="true">Brief →</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CREATOR BRIEF VIEW -->
+      <div class="creator-brief-view" id="creator-brief-view" style="display:none;">
+        <div class="cb-breadcrumb" role="navigation" aria-label="Breadcrumb">
+          <button class="cb-bc-link" onclick="backToMap()" aria-label="Back to Hook Map">Hook Map</button>
+          <span class="cb-bc-sep" aria-hidden="true">›</span>
+          <span class="cb-bc-current" id="cb-bc-persona"></span>
+          <span class="cb-bc-sep" aria-hidden="true">›</span>
+          <span class="cb-bc-current" id="cb-bc-hook"></span>
+        </div>
+        <div class="cb-content" aria-label="Creator brief">
+
+          <!-- Header -->
+          <div>
+            <div class="cb-meta">
+              <span class="tpill tugc">UGC</span>
+              <span class="hook-type-pill" id="cb-hook-type-pill"></span>
+              <span class="mkt" style="font-size:11px;">GB</span>
+              <span class="conf-dot cd-high" style="margin-left:2px;"></span>
+              <span style="font-size:10px;color:var(--text-label);" id="cb-conf-label">High evidence strength</span>
+            </div>
+          </div>
+
+          <div class="grad-line"></div>
+
+          <!-- Hook line -->
+          <div class="cb-block">
+            <span class="cb-block-label">Hook</span>
+            <div class="cb-hook-line" id="cb-hook-line"></div>
+            <div class="cb-narrative" id="cb-narrative"></div>
+          </div>
+
+          <div class="grad-line"></div>
+
+          <!-- Creator profile + Format inline -->
+          <div class="cb-inline-row">
+            <div class="cb-inline-col">
+              <span class="cb-block-label">Creator profile</span>
+              <div class="cb-field-val" id="cb-creator-profile"></div>
+            </div>
+            <div class="cb-inline-col">
+              <span class="cb-block-label">Format</span>
+              <div class="cb-field-val" id="cb-format"></div>
+            </div>
+          </div>
+
+          <div class="grad-line"></div>
+
+          <!-- Consumer language -->
+          <div class="cb-block">
+            <span class="cb-block-label">Consumer language</span>
+            <div class="quotes-list" id="cb-quotes"></div>
+          </div>
+
+          <div class="grad-line"></div>
+
+          <!-- Eval + rights -->
+          <div class="cb-eval-row">
+            <span class="cb-rights-flag" id="cb-rights-flag">Full rights required</span>
+            <span class="eval-score es-pass">Hook jobs: Pass</span>
+            <span class="eval-score es-pass">Persona fit: Pass</span>
+            <span class="eval-score es-pass">Track integrity: Pass</span>
+            <span class="eval-score es-pass">Compliance: Pass</span>
+          </div>
+
+          <!-- SCRIPT GENERATOR -->
+          <div class="script-section">
+            <div class="script-head">
+              <span class="script-head-label">Script · UGC track</span>
+              <select class="structure-select" id="structure-select" onchange="renderScript(this.value)" aria-label="Script structure">
+                <option value="pas" selected>PAS — Problem · Agitate · Solution</option>
+                <option value="negflip">Negative Flip</option>
+                <option value="switcher">Switcher</option>
+                <option value="objection">Objection-Led</option>
+              </select>
+            </div>
+            <div class="script-body" id="script-body">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ASK THE DATA -->
+    <div id="surface-3" style="display:none;" class="atd-surface">
+      <div class="atd-context-bar" aria-label="Query context">
+        <span class="atd-ctx-label">Context</span>
+        <span class="ctx-chip">Dermacal</span>
+        <span class="ctx-chip">GB · US · DE</span>
+        <span class="ctx-chip">H1 2026</span>
+      </div>
+      <div class="atd-messages" id="atd-messages" role="log" aria-live="polite" aria-label="Conversation">
+
+        <div class="atd-msg-user">
+          <div class="msg-bubble">Why is DE underperforming GB and US?</div>
+        </div>
+
+        <div class="atd-msg-system">
+          <div class="msg-card">
+            <div class="msg-card-head">
+              <span class="msg-conf-dot cd-high"></span>
+              <span class="msg-conf-label cl-high" style="font-size:10px;">High confidence</span>
+              <span class="msg-data-gap"><span class="msg-gap-icon">⚠</span> 1 data gap</span>
+            </div>
+            <div class="msg-body">
+              <div class="msg-answer">DE has one asset — 'Range Overview' (polished, Grade D) — with all 5 metrics below ad-set average. The underperformance is a <strong>creative strategy mismatch</strong>, not a market-level signal. DE hasn't been tested with condition-first creative.</div>
+              <div class="msg-finding-cards">
+                <div class="msg-finding supported"><strong>Wrong creative register for DE.</strong> 'Range Overview' uses product-forward clinical framing with a Pattern Interrupt hook. DE's condition discourse is shame-coded and privacy-oriented — product-first, clinical framing is a documented mismatch. GB and US both succeed with condition-first sufferer voice, not product features.</div>
+                <div class="msg-finding supported"><strong>DE has no UGC creative.</strong> GB and US Grade A results are both UGC — sufferer voice, avoidance narrative, condition-first hooks. DE has only polished. The track gap is as large as the market gap; it's not possible to separate them from this data alone.</div>
+                <div class="msg-finding inferred"><strong>Attribution window anomaly reduces CPA confidence.</strong> DE carries a 28-day attribution window vs 7-day on all other assets. The CPA read is directionally a kill regardless, but the exact figure is unreliable until resolved with agency.</div>
+              </div>
+              <div class="msg-gap-note">
+                <span class="msg-gap-icon">⚠</span>
+                <span><strong>To increase confidence:</strong> DE hasn't been tested with condition-first or UGC creative — it's not possible to conclude the market underperforms, only that this creative failed. A condition-first UGC test in DE is the minimum required before any market-level read.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="atd-msg-user">
+          <div class="msg-bubble">If we ran the GB Negative Hook creative in DE, what would we expect?</div>
+        </div>
+
+        <div class="atd-msg-system">
+          <div class="msg-card">
+            <div class="msg-card-head">
+              <span class="msg-conf-dot cd-med"></span>
+              <span class="msg-conf-label cl-med" style="font-size:10px;">Medium confidence</span>
+              <span class="msg-data-gap"><span class="msg-gap-icon">⚠</span> 2 data gaps</span>
+            </div>
+            <div class="msg-body">
+              <div class="msg-answer">This is an inference — there is no DE UGC performance data. Based on audience strategy and consumer research, <strong>the concept should transfer but the execution needs localising.</strong></div>
+              <div class="msg-finding-cards">
+                <div class="msg-finding inferred"><strong>Condition-avoidance is a cross-market emotional trigger.</strong> Consumer review mining shows avoidance behaviour mentioned across GB, US and DE forums — the emotional territory travels. The Embarrassed Avoider persona is not GB-specific.</div>
+                <div class="msg-finding inferred"><strong>DE execution requires shame-register adaptation.</strong> DE condition discourse is more private than GB. The GB hook line ("You've been hiding your skin long enough") names the avoidance directly — this directness may read as confrontational rather than empathetic in DE. A softer framing of the same emotional territory is recommended for the DE test.</div>
+              </div>
+              <div class="msg-gap-note">
+                <span class="msg-gap-icon">⚠</span>
+                <span><strong>To increase confidence:</strong> (1) DE UGC performance data needed — conclusions remain inferred until tested in market. (2) More primary consumer research recommended for DE to strengthen the shame-register read.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="atd-input-area">
+        <div class="atd-input-row">
+          <textarea class="atd-textarea" id="atd-input" placeholder="Ask a question about the data…" rows="1" onkeydown="atdKeydown(event)" aria-label="Query input"></textarea>
+          <button class="atd-send-btn" onclick="atdSend()" aria-label="Send query">Ask →</button>
+        </div>
+        <div class="atd-hint">Answers are grounded in loaded campaign data · confidence and data gaps shown inline</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ── SURFACE SWITCHING ── */
+function switchSurface(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('surface-'+i).style.display = i===n?'':'none';
+    const t = document.getElementById('stab-'+i);
+    t.classList.toggle('on',i===n);
+    t.setAttribute('aria-current',i===n?'page':'false');
+  });
+}
+
+/* ── BRIEF ACCORDION ── */
+let briefOpen = false;
+function toggleBrief(){
+  briefOpen = !briefOpen;
+  document.getElementById('brief-expanded').style.display = briefOpen ? '' : 'none';
+  document.getElementById('brief-toggle-icon').classList.toggle('open', briefOpen);
+  document.getElementById('brief-toggle').setAttribute('aria-expanded', briefOpen);
+}
+function updateBriefSummary(){
+  const val = document.getElementById('brief-input').value.trim();
+  const el = document.getElementById('brief-summary-text');
+  if(val){
+    const preview = val.length > 55 ? val.slice(0,55)+'…' : val;
+    el.innerHTML = `Campaign brief <strong>· ${preview}</strong>`;
+  } else {
+    el.innerHTML = 'Campaign brief <span style="color:var(--text-label)">— click to add</span>';
+  }
+}
+function setMode(m){
+  document.getElementById('mode-evidence').classList.toggle('on', m==='evidence');
+  document.getElementById('mode-data').classList.toggle('on', m==='data');
+  document.getElementById('mode-evidence').setAttribute('aria-pressed', m==='evidence');
+  document.getElementById('mode-data').setAttribute('aria-pressed', m==='data');
+  document.getElementById('mode-desc-evidence').style.display = m==='evidence' ? '' : 'none';
+  document.getElementById('mode-desc-data').style.display = m==='data' ? '' : 'none';
+}
+function toggleBriefMarket(el){
+  const on = el.classList.toggle('on');
+  el.setAttribute('aria-pressed', on);
+}
+function showHookMap(){
+  briefOpen = false;
+  document.getElementById('brief-expanded').style.display = 'none';
+  document.getElementById('brief-toggle-icon').classList.remove('open');
+  document.getElementById('brief-toggle').setAttribute('aria-expanded','false');
+  updateBriefSummary();
+}
+
+/* ── CREATOR BRIEF DATA ── */
+const PERSONA_BRIEFS = {
+  'Embarrassed Avoider':{
+    profile:'Female, 25–40. Visible skin condition or credible personal history with rosacea/eczema. <strong>Authentic register essential</strong> — casting must not visibly erase the condition.',
+    format:':30–:45 native vertical. Lo-fi UGC — phone camera, natural light acceptable. No heavy branded overlay in first 5s.',
+    quotes:[
+      {text:'"I literally planned my social life around my skin. Checked the mirror before every plan."', source:'Boots reviews · 47 mentions of avoidance behaviour'},
+      {text:'"Cancelled three dates in a month. Just couldn\'t face explaining it."', source:'Reddit r/Rosacea · recurrent theme, recent 12 months'},
+      {text:'"Stopped wearing makeup to cover it and started actually treating it — that was the shift."', source:'Amazon.co.uk · 12 similar resolution framings'}
+    ]
+  },
+  'Recovery Seeker':{
+    profile:'Female, 28–45. Credible journey of managing a chronic skin condition. Optimistic register — not defeated, looking forward.',
+    format:':30–:45 native vertical. Lo-fi to mid-register UGC. Before/after visual moment recommended.',
+    quotes:[
+      {text:'"I\'d forgotten what it felt like to just get ready and leave the house."', source:'Boots reviews · 31 mentions of confidence recovery'},
+      {text:'"Three months later and I genuinely don\'t think about it the same way."', source:'Reddit r/Rosacea · recurring milestone framing'},
+      {text:'"It wasn\'t a cure. It was just finally something that actually worked long enough to matter."', source:'Amazon.co.uk · 18 similar outcome framings'}
+    ]
+  },
+  'Repeat Sufferer':{
+    profile:'Female or male, 30–50. History of trying multiple products without lasting results. Sceptical-to-converted tone essential — credibility depends on the failure history.',
+    format:':30–:45 native vertical. Lo-fi UGC. Product graveyard or comparison shot works well at hook.',
+    quotes:[
+      {text:'"I\'ve spent probably £200 on creams that didn\'t work. I wasn\'t expecting this to be different."', source:'Boots reviews · 28 mentions of prior product failure'},
+      {text:'"My GP said it was stress. It wasn\'t stress."', source:'Reddit r/Rosacea · 14 mentions of GP dismissal'},
+      {text:'"The difference is it actually treats the inflammation. The others were just covering it."', source:'Amazon.co.uk · 9 mechanism-focused reviews'}
+    ]
+  }
+};
+
+const HOOK_DATA = {
+  'neg-hook-lead':{persona:'Embarrassed Avoider',hook:'Negative Hook',line:'"You\'ve been hiding your skin long enough."',narrative:'Negative Hook → 1–2 specific avoidance moments → proof → resolution + CTA'},
+  'aud-callout':  {persona:'Embarrassed Avoider',hook:'Audience Callout',line:'"If you\'ve ever turned down a night out because of your skin…"',narrative:'Audience Callout → shared experience → product as the answer → CTA'},
+  'curio-1':      {persona:'Embarrassed Avoider',hook:'Curiosity Gap',line:'"The one thing most rosacea advice gets completely wrong."',narrative:'Curiosity Gap → reveal the mistake → product as the correction → CTA'},
+  'pexp-1':       {persona:'Embarrassed Avoider',hook:'Personal Experience',line:'"I used to check the mirror before every single plan I made."',narrative:'Personal Experience → habit named → change moment → result + CTA'},
+  'bold-1':       {persona:'Embarrassed Avoider',hook:'Bold Claim',line:'"You don\'t have to plan your life around your skin anymore."',narrative:'Bold Claim → earn it with personal proof → product → CTA'},
+  'pat-1':        {persona:'Embarrassed Avoider',hook:'Pattern Interrupt',line:'"This is what rosacea took from me for three years."',narrative:'Pattern Interrupt (visual) → name the cost → product as recovery → CTA'},
+  'curio-2':      {persona:'Recovery Seeker',hook:'Curiosity Gap',line:'"What 3 months actually looked like for my rosacea."',narrative:'Curiosity Gap → honest progression → result reveal → CTA'},
+  'pexp-2':       {persona:'Recovery Seeker',hook:'Personal Experience',line:'"The morning I stopped cancelling plans."',narrative:'Personal Experience → specific turning-point moment → product → CTA'},
+  'neg-2':        {persona:'Recovery Seeker',hook:'Negative Hook',line:'"I\'d forgotten what confidence felt like. Then this happened."',narrative:'Negative Hook → the before state → product → recovery + CTA'},
+  'aud-2':        {persona:'Recovery Seeker',hook:'Audience Callout',line:'"To everyone who just wants to feel comfortable in their skin again…"',narrative:'Audience Callout → shared desire → product as the path → CTA'},
+  'bold-2':       {persona:'Recovery Seeker',hook:'Bold Claim',line:'"You can get your confidence back. Here\'s what actually works."',narrative:'Bold Claim → personal proof → product → CTA'},
+  'pat-2':        {persona:'Recovery Seeker',hook:'Pattern Interrupt',line:'"8 weeks. The difference I didn\'t think was possible."',narrative:'Pattern Interrupt (split-screen) → before/after → product reveal + CTA'},
+  'neg-3':        {persona:'Repeat Sufferer',hook:'Negative Hook',line:'"I tried 6 different products before I found what actually works."',narrative:'Negative Hook → failure list → product → why this one worked + CTA'},
+  'curio-3':      {persona:'Repeat Sufferer',hook:'Curiosity Gap',line:'"Why most rosacea treatments only mask the problem."',narrative:'Curiosity Gap → mechanism explanation → product as the solution + CTA'},
+  'pexp-3':       {persona:'Repeat Sufferer',hook:'Personal Experience',line:'"My GP said it was just stress. It wasn\'t just stress."',narrative:'Personal Experience → medical dismissal → self-advocacy → product → CTA'},
+  'aud-3':        {persona:'Repeat Sufferer',hook:'Audience Callout',line:'"If you\'ve been let down by every rosacea treatment you\'ve tried…"',narrative:'Audience Callout → validate the frustration → product → CTA'},
+  'bold-3':       {persona:'Repeat Sufferer',hook:'Bold Claim',line:'"This is the first thing that treated the cause, not the symptoms."',narrative:'Bold Claim → mechanism proof → personal result → CTA'},
+  'pat-3':        {persona:'Repeat Sufferer',hook:'Pattern Interrupt',line:'"Everything I tried before this. None of it worked."',narrative:'Pattern Interrupt (product graveyard) → contrast → product reveal + CTA'}
+};
+
+function openCreatorBrief(id){
+  const h = HOOK_DATA[id];
+  if(!h) return;
+  const p = PERSONA_BRIEFS[h.persona] || {};
+  document.getElementById('cb-bc-persona').textContent = h.persona;
+  document.getElementById('cb-bc-hook').textContent = h.hook;
+  document.getElementById('cb-hook-type-pill').textContent = h.hook;
+  document.getElementById('cb-hook-line').textContent = h.line;
+  document.getElementById('cb-narrative').textContent = h.narrative;
+  document.getElementById('cb-creator-profile').innerHTML = p.profile || '';
+  document.getElementById('cb-format').textContent = p.format || '';
+  document.getElementById('cb-quotes').innerHTML = (p.quotes||[]).map(q=>`<div class="quote-block"><div class="quote-text">${q.text}</div><div class="quote-source">${q.source}</div></div>`).join('');
+  document.getElementById('ugc-hook-map').style.display = 'none';
+  document.getElementById('creator-brief-view').style.display = '';
+  document.getElementById('structure-select').value = 'pas';
+  renderScript('pas');
+}
+function backToMap(){
+  document.getElementById('creator-brief-view').style.display = 'none';
+  document.getElementById('ugc-hook-map').style.display = '';
+}
+
+/* ── SCRIPT GENERATOR ── */
+const SCRIPTS = {
+  pas:`<div class="script-block">
+    <div class="script-beat hook-beat"><div class="script-beat-label">Problem</div><div class="script-beat-text">"You've been hiding your skin long enough. Cancelling plans, checking the mirror before every yes — you know what I'm talking about."</div><div class="script-beat-note">Hook must land in first 3s. No product intro yet.</div></div>
+    <div class="script-beat"><div class="script-beat-label">Agitate</div><div class="script-beat-text">"And the worst part? You've tried things. Lots of things. Nothing ever sticks. The redness comes back, the self-consciousness comes back."</div></div>
+    <div class="script-beat"><div class="script-beat-label">Solution</div><div class="script-beat-text">"This is what three months with Dermacal actually looked like for me." [show transformation] "I'm not hiding anything anymore."</div></div>
+    <div class="script-beat"><div class="script-beat-label">CTA</div><div class="script-beat-text">"Link in bio — and before you scroll, genuinely try it for 30 days."</div><div class="script-beat-note">CTA at ~28s. Direct but not hard-sell. Usage rights: paid media + whitelist confirmed.</div></div>
+  </div>`,
+  negflip:`<div class="script-block">
+    <div class="script-beat hook-beat"><div class="script-beat-label">Negative open</div><div class="script-beat-text">"I used to say 'I'm just not a going-out person.' I wasn't. I was a hiding-my-skin person."</div></div>
+    <div class="script-beat"><div class="script-beat-label">Flip</div><div class="script-beat-text">"Then I tried Dermacal. And after about six weeks I stopped tracking my skin before I left the house."</div></div>
+    <div class="script-beat"><div class="script-beat-label">Proof + CTA</div><div class="script-beat-text">[show skin close-up] "That's the flip. I don't think about it the same way anymore. Link below."</div></div>
+  </div>`,
+  switcher:`<div class="script-block">
+    <div class="script-beat hook-beat"><div class="script-beat-label">Before state</div><div class="script-beat-text">"Six months ago I was the person who wore full coverage makeup in 30-degree heat rather than let anyone see my skin."</div></div>
+    <div class="script-beat"><div class="script-beat-label">Switch moment</div><div class="script-beat-text">"I switched to Dermacal because I'd honestly run out of things to try. I did not expect what happened."</div></div>
+    <div class="script-beat"><div class="script-beat-label">After state + CTA</div><div class="script-beat-text">[skin close-up, no heavy coverage] "This is me today. No filter, no cover-up. Link in bio."</div></div>
+  </div>`,
+  objection:`<div class="script-block">
+    <div class="script-beat hook-beat"><div class="script-beat-label">Objection</div><div class="script-beat-text">"You've probably already tried a hundred things for your rosacea. I get it — I did too. This is different."</div></div>
+    <div class="script-beat"><div class="script-beat-label">Handle</div><div class="script-beat-text">"Most products treat the surface. Dermacal works on the inflammation underneath — that's why results actually hold."</div></div>
+    <div class="script-beat"><div class="script-beat-label">Proof + CTA</div><div class="script-beat-text">[before/after] "Eight weeks. That's what the research says — and it's what I saw. Link below if you're ready to actually try something that works."</div></div>
+  </div>`
+};
+function renderScript(v){
+  document.getElementById('script-body').innerHTML = SCRIPTS[v] || SCRIPTS.pas;
+}
+
+/* ── ASK THE DATA ── */
+function atdKeydown(e){
+  if(e.key==='Enter' && !e.shiftKey){e.preventDefault();atdSend();}
+}
+function atdSend(){
+  const ta = document.getElementById('atd-input');
+  const val = ta.value.trim();
+  if(!val) return;
+  const msgs = document.getElementById('atd-messages');
+  const userMsg = document.createElement('div');
+  userMsg.className = 'atd-msg-user';
+  userMsg.innerHTML = `<div class="msg-bubble">${val.replace(/</g,'&lt;')}</div>`;
+  msgs.appendChild(userMsg);
+  ta.value = '';
+  ta.style.height = '44px';
+  const placeholder = document.createElement('div');
+  placeholder.className = 'atd-msg-system';
+  placeholder.innerHTML = `<div class="msg-card"><div class="msg-card-head"><span class="msg-conf-dot" style="background:var(--border);"></span><span style="font-size:10px;color:var(--text-label);">Analysing…</span></div><div class="msg-body"><div class="msg-answer" style="color:var(--text-label);font-style:italic;">This is a prototype — connect the backend to stream a real response.</div></div></div>`;
+  msgs.appendChild(placeholder);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+/* ── TAB 1 LOGIC (unchanged from draft-2) ── */
+const D = {
+  a1:{name:'My rosacea journey',id:'UGC_Sufferer_Journey_GB_01',market:'GB',track:'ugc',grade:'A',gc:'ga',action:'<strong>Scale.</strong> Monitor frequency — refresh brief if frequency exceeds 3 and metrics begin to soften.',conf:'high',confLabel:'High confidence',confDetail:'12 days runtime · spend above floor · all 5 metrics populated · attribution confirmed',metrics:[{l:'Hook Rate',v:'38%',d:'',dir:'above'},{l:'Hold Rate',v:'34%',d:'+9pp',dir:'above'},{l:'Avg Watch',v:'18s',d:'+4s',dir:'above'},{l:'CTR',v:'2.1%',d:'+0.4pp',dir:'above'},{l:'CPA',v:'£14',d:'−£3.80',dir:'above'}],allPass:true,perfFinding:'Negative Hook opening on authentic sufferer voice stops scroll effectively. Body hold maintained through personal narrative arc. CTA at 22s, frequency clean.',perfTags:['Negative Hook','Testimonial framework','CTA at 22s','Broad delivery'],passLegs:'Creative · Structural · Targeting · Data Quality'},
+  a5:{name:'Before & After',id:'UGC_Before_After_US_01',market:'US',track:'ugc',grade:'A',gc:'ga',action:'<strong>Scale.</strong> Strongest hook rate in the account. Test a testimonial voiceover layer over the visual transition.',conf:'high',confLabel:'High confidence',confDetail:'15 days runtime · spend well above floor · all 5 metrics populated · attribution confirmed',metrics:[{l:'Hook Rate',v:'46%',d:'',dir:'above'},{l:'Hold Rate',v:'45%',d:'+11pp',dir:'above'},{l:'Avg Watch',v:'21s',d:'+7s',dir:'above'},{l:'CTR',v:'2.4%',d:'+0.7pp',dir:'above'},{l:'CPA',v:'$17',d:'−$5.20',dir:'above'}],allPass:true,perfFinding:'Curiosity Gap opening drives exceptional hold. Before/after visual structure sustains attention through the proof phase.',perfTags:['Curiosity Gap','Problem→Solution','Before/after visual','Broad delivery'],passLegs:'Creative · Structural · Targeting · Data Quality'},
+  a2:{name:'Product Demo :30',id:'Polished_Product_Demo_GB_01',market:'GB',track:'polished',grade:'B',gc:'gb',action:'<strong>Iterate CTA — move to 18s, test direct response copy.</strong> Rebalance placement toward Reels.',conf:'high',confLabel:'High confidence',confDetail:'9 days runtime · spend above floor · structural flag is data-supported · attribution confirmed',metrics:[{l:'Hook Rate',v:'24%',d:'',dir:'above'},{l:'Hold Rate',v:'21%',d:'+4pp',dir:'above'},{l:'Avg Watch',v:'14s',d:'0s',dir:'above'},{l:'CTR',v:'1.4%',d:'−0.2pp',dir:'below'},{l:'CPA',v:'£19',d:'+£0.70',dir:'below'}],allPass:false,perfFinding:'Hook and hold above average — product opening works. CTA and placement are the weak legs.',flagLegs:[{name:'Creative',status:'Flag',statusClass:'ls-flag',cls:'flagged',finding:'Hook and hold above average. <strong>CTA is the weak leg:</strong> text overlay at 28s too late, copy lacks urgency.',sub:'Recommend CTA at 18–20s with direct response copy'},{name:'Structural',status:'Flag',statusClass:'ls-flag',cls:'flagged',finding:'Feed delivery 82% — <strong>Reels underweighted</strong> for a produced :30.',sub:'Intended: TOFU · Delivered CPM suggests partial BOFU'}],passLegs:'Targeting · Data Quality — clear'},
+  a3:{name:'Pharmacist Recommends',id:'UGC_Pharmacist_Authority_GB_01',market:'GB',track:'ugc',grade:'C',gc:'gc',action:'<strong>Diagnose before deciding.</strong> Pause, expand audience, allow frequency to reset.',conf:'med',confLabel:'Medium confidence',confDetail:'Frequency 3.2 in a small interest audience creates ambiguity. Spend near floor threshold.',metrics:[{l:'Hook Rate',v:'17%',d:'',dir:'below'},{l:'Hold Rate',v:'13%',d:'+1pp',dir:'above'},{l:'Avg Watch',v:'12s',d:'−2s',dir:'below'},{l:'CTR',v:'1.8%',d:'+0.1pp',dir:'above'},{l:'CPA',v:'£22',d:'+£4.30',dir:'below'}],allPass:false,perfFinding:'Hold above average suggests the content engages once watched. Hook rate and watch time drag on overall grade.',flagLegs:[{name:'Creative',status:'Flag',statusClass:'ls-flag',cls:'flagged',finding:'Hook rate below average. <strong>Audience callout too generic — takes 4s to reach the hook statement.</strong>',sub:'Recommend faster cold open'},{name:'Targeting',status:'Flag',statusClass:'ls-flag',cls:'flagged',finding:'<strong>Frequency 3.2</strong> in a narrow interest audience.',sub:'Broaden audience and reset'}],passLegs:'Structural · Data Quality — clear'},
+  a4:{name:'Range Overview',id:'Polished_Range_Overview_DE_01',market:'DE',track:'polished',grade:'D',gc:'gd',action:'<strong>Kill.</strong> Log learning: range overview format with clinical framing underperforms in DE.',conf:'low',confLabel:'Low confidence on CPA',confDetail:'Attribution window inconsistency (28-day vs 7-day). Creative signal is directionally clear regardless.',metrics:[{l:'Hook Rate',v:'11%',d:'',dir:'below'},{l:'Hold Rate',v:'7%',d:'−6pp',dir:'below'},{l:'Avg Watch',v:'8s',d:'−6s',dir:'below'},{l:'CTR',v:'0.9%',d:'−0.8pp',dir:'below'},{l:'CPA',v:'£34',d:'+£16',dir:'below'}],allPass:false,perfFinding:'All 5 metrics below average. Pattern interrupt hook failed to stop scroll in DE market.',flagLegs:[{name:'Creative',status:'Suspect',statusClass:'ls-suspect',cls:'suspect',finding:'<strong>All 5 metrics below ad-set average.</strong> Range overview format too broad — clinical framing conflicts with DE condition register.',sub:'Hook type: Pattern Interrupt · DE condition register more shame-coded than GB/US'},{name:'Targeting',status:'Flag',statusClass:'ls-flag',cls:'flagged',finding:'Tagged TOFU but delivered CPM signals partial MOFU.',sub:'Intended vs delivered funnel position diverge'},{name:'Data Quality',status:'Flag',statusClass:'ls-flag',cls:'flagged',finding:'<strong>Attribution window inconsistency:</strong> 28-day click vs 7-day on all other DE assets.',sub:'Verify attribution window with agency'}],passLegs:'Structural — clear'}
+};
+const CS = {
+  cs1:{name:'Rosacea Awareness',market:'GB',assets:['a1','a2','a3'],summary:'UGC sufferer voice is the strongest creative pattern. Negative Hook + condition narrative delivers above-average metrics across all 5. Audience Callout underperforms — hook rate in Fix-it Zone, compounded by audience saturation. Product demo concept is sound; CTA timing and Reels placement are the structural weak legs.',actions:['<strong>Scale</strong> — \'My rosacea journey\'. Strongest performer in the set.','<strong>Iterate</strong> — \'Product Demo :30\'. Move CTA to 18s and rebalance toward Reels.','<strong>Diagnose</strong> — \'Pharmacist Recommends\'. Expand audience and reset before deciding.'],trackHealth:{ugc:{hookRate:'27%',holdRate:'23%',ctr:'1.95%',cpa:'£18',grade:'A · C'},polished:{hookRate:'24%',holdRate:'21%',ctr:'1.4%',cpa:'£19',grade:'B'}},hookPatterns:[{name:'Negative Hook',assets:['a1'],signal:'strong',finding:'<strong>Strongest hook in GB set (38%).</strong> Sufferer voice stops scroll effectively.'},{name:'Bold Claim',assets:['a2'],signal:'mid',finding:'Hook and hold above average. <strong>CTA and placement are the weak legs.</strong>'},{name:'Audience Callout',assets:['a3'],signal:'weak',finding:'<strong>Below-average hook rate (17%).</strong> Frequency saturation confounds signal.'}],narrativePatterns:[{name:'Sufferer Journey Arc',assets:['a1'],signal:'strong',finding:'Negative framing → personal narrative → resolution. Full-video hold maintained.'},{name:'Product Demonstration',assets:['a2'],signal:'mid',finding:'Late CTA (28s) is the point of failure.'},{name:'Authority Endorsement',assets:['a3'],signal:'weak',finding:'Credible but <strong>slow — 4s to hook statement.</strong>'}]},
+  cs2:{name:'Skin Recovery',market:'US',assets:['a5'],summary:'Single Grade A asset. Curiosity Gap + before/after visual is the confirmed pattern. One asset is insufficient to establish repeatable patterns.',actions:['<strong>Scale</strong> — \'Before &amp; After\'. Strongest hook rate in the account.','<strong>Expand the set.</strong> A single asset cannot establish a repeatable pattern.'],trackHealth:{ugc:{hookRate:'46%',holdRate:'45%',ctr:'2.4%',cpa:'$17',grade:'A'},polished:null},hookPatterns:[{name:'Curiosity Gap',assets:['a5'],signal:'strong',finding:'<strong>46% hook rate — Exceptional.</strong> Strongest CTR and CPA in the full set.'}],narrativePatterns:[{name:'Before / After Visual',assets:['a5'],signal:'strong',finding:'<strong>Visual proof structure + curiosity opening.</strong> Works exceptionally in the US market.'}]},
+  cs3:{name:'Range Launch',market:'DE',assets:['a4'],summary:'Single Grade D asset — all 5 metrics below average. Pattern Interrupt hook did not land. DE market shows a condition-first register. Attribution window inconsistency reduces confidence in the CPA read.',actions:['<strong>Kill</strong> — \'Range Overview\'. Log learning: range format + product-first framing fails in DE.','<strong>Do not replicate</strong> this format in DE without a revised creative strategy.','<strong>Resolve attribution anomaly</strong> — raise 28-day vs 7-day window with agency.'],trackHealth:{ugc:null,polished:{hookRate:'11%',holdRate:'7%',ctr:'0.9%',cpa:'£34',grade:'D'}},hookPatterns:[{name:'Pattern Interrupt',assets:['a4'],signal:'weak',finding:'<strong>11% hook rate.</strong> Failed to stop scroll in DE.'}],narrativePatterns:[{name:'Range Overview',assets:['a4'],signal:'weak',finding:'Product-forward range format fails in DE. <strong>Do not replicate.</strong>'}]}
+};
+const COVERAGE = {
+  hookType:{label:'Lens 6 · Hook Type',dims:['Negative Hook','Curiosity Gap','Bold Claim','Audience Callout','Pattern Interrupt','Personal Exp.'],mkts:['GB','US','DE'],cells:{'Negative Hook':{GB:{v:'A',c:'cc-strong'},US:{v:'—',c:'cc-gap'},DE:{v:'—',c:'cc-gap'}},'Curiosity Gap':{GB:{v:'—',c:'cc-gap'},US:{v:'A',c:'cc-strong'},DE:{v:'—',c:'cc-gap'}},'Bold Claim':{GB:{v:'B',c:'cc-mid'},US:{v:'—',c:'cc-gap'},DE:{v:'—',c:'cc-gap'}},'Audience Callout':{GB:{v:'C',c:'cc-weak'},US:{v:'—',c:'cc-gap'},DE:{v:'—',c:'cc-gap'}},'Pattern Interrupt':{GB:{v:'—',c:'cc-gap'},US:{v:'—',c:'cc-gap'},DE:{v:'D',c:'cc-fail'}},'Personal Exp.':{GB:{v:'—',c:'cc-gap'},US:{v:'—',c:'cc-gap'},DE:{v:'—',c:'cc-gap'}}}},
+  persona:{label:'Lens 3 · Persona',dims:['Flare-Up Sufferer','Newly Symptomatic','Caregiver'],mkts:['GB','US','DE'],cells:{'Flare-Up Sufferer':{GB:{v:'A·C',c:'cc-mid'},US:{v:'A',c:'cc-strong'},DE:{v:'—',c:'cc-gap'}},'Newly Symptomatic':{GB:{v:'—',c:'cc-gap'},US:{v:'—',c:'cc-gap'},DE:{v:'—',c:'cc-gap'}},'Caregiver':{GB:{v:'—',c:'cc-gap'},US:{v:'—',c:'cc-gap'},DE:{v:'—',c:'cc-gap'}}}},
+  register:{label:'Lens 5 · Production Register',dims:['UGC — lo-fi','UGC — branded','Polished :30s','Polished :15s'],mkts:['GB','US','DE'],cells:{'UGC — lo-fi':{GB:{v:'A·C',c:'cc-mid'},US:{v:'A',c:'cc-strong'},DE:{v:'—',c:'cc-gap'}},'UGC — branded':{GB:{v:'—',c:'cc-gap'},US:{v:'—',c:'cc-gap'},DE:{v:'—',c:'cc-gap'}},'Polished :30s':{GB:{v:'B',c:'cc-mid'},US:{v:'—',c:'cc-gap'},DE:{v:'D',c:'cc-fail'}},'Polished :15s':{GB:{v:'—',c:'cc-gap'},US:{v:'—',c:'cc-gap'},DE:{v:'—',c:'cc-gap'}}}}
+};
+function trackPill(t){return t==='ugc'?'<span class="tpill tugc">UGC</span>':'<span class="tpill tpol">Polished</span>';}
+function confDotClass(c){return c==='high'?'cd-high':c==='med'?'cd-med':'cd-low';}
+function confLabelClass(c){return c==='high'?'cl-high':c==='med'?'cl-med':'cl-low';}
+function miniThumb(id){const g=D[id];const imgs={a1:'thumb_a1_journey_back.png',a2:'thumb_a2_product_demo.png',a3:'thumb_a3_pharmacist.png',a4:'thumb_a4_range_overview.jpg',a5:'thumb_a5_before_after.png'};return `<div class="mini-thumb-wrap"><div class="mini-thumb"><img src="${imgs[id]}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div><span class="mini-thumb-badge ${g.gc}">${g.grade}</span></div>`;}
+function patternCards(ps){return ps.filter(p=>p.signal!=='gap'&&p.assets.length>0).map(p=>{const sc=p.signal==='strong'?'ps-strong':p.signal==='mid'?'ps-mid':'ps-weak';const sl=p.signal==='strong'?'Strong':p.signal==='mid'?'Iterate':'Weak';return `<div class="pattern-card"><div class="pattern-card-head"><span class="pattern-card-label">${p.name}</span><span class="pattern-signal ${sc}">${sl}</span></div><div class="pattern-finding">${p.finding}</div><div class="pattern-thumbs">${p.assets.map(miniThumb).join('')}</div></div>`;}).join('');}
+function hookTier(v){const n=parseFloat(v);if(n>=45)return{label:'Exceptional',dir:'above',barCls:'above',barW:'92%'};if(n>=30)return{label:'Strong',dir:'above',barCls:'above',barW:'72%'};if(n>=20)return{label:'Solid Baseline',dir:'neutral',barCls:'neutral',barW:'50%'};return{label:'Fix-it Zone',dir:'below',barCls:'below',barW:'22%'};}
+function renderMetrics(ms){return ms.map(m=>{if(m.l==='Hook Rate'){const t=hookTier(m.v);const dc=t.dir==='above'?'dp':t.dir==='below'?'dn':'dm';return `<div class="mcell ${t.dir}"><div class="m-label">${m.l}</div><div class="m-val">${m.v}</div><div class="m-delta ${dc}">${t.label}</div><div class="m-bar ${t.barCls}" style="width:${t.barW}"></div></div>`;}return `<div class="mcell ${m.dir}"><div class="m-label">${m.l}</div><div class="m-val">${m.v}</div><div class="m-delta ${m.dir==='above'?'dp':'dn'}">${m.d} vs avg</div><div class="m-bar ${m.dir}"></div></div>`;}).join('');}
+function renderDiag(id){const a=D[id];const diagHtml=a.allPass?`<div class="diag-all-clear"><div class="perf-drivers"><div class="pd-label">Performance drivers</div><div class="pd-finding">${a.perfFinding}</div><div class="pd-tags">${a.perfTags.map(t=>`<span class="pd-tag">${t}</span>`).join('')}</div></div><div class="diag-clear-line"><span class="check-icon">✓</span>All diagnostic checks clear — ${a.passLegs}</div></div>`:`<div class="legs-grid">${a.flagLegs.map(l=>`<div class="leg-card ${l.cls}"><div class="leg-head"><span class="leg-name">${l.name}</span><span class="leg-status ${l.statusClass}">${l.status}</span></div><div class="leg-finding">${l.finding}</div>${l.sub?`<div class="leg-sub">${l.sub}</div>`:''}</div>`).join('')}<div class="legs-pass-summary"><span class="check-icon">✓</span>${a.passLegs}</div></div>`;document.getElementById('diag-panel').innerHTML=`<div><div class="diag-asset-label">Ad-level analysis</div><div class="diag-asset-name">'${a.name}'</div><div class="diag-asset-meta">${trackPill(a.track)}<span class="mkt" style="font-size:11px;">${a.market}</span><span class="asset-id-tag">${a.id}</span></div></div><div class="grad-line"></div><div class="verdict-block" role="region" aria-label="Verdict"><div class="verdict-top"><div class="verdict-grade-area"><div class="grade-lg ${a.gc}">${a.grade}</div><span class="grade-lg-label">Grade</span></div><div class="verdict-main"><div class="verdict-action-label">Recommended action</div><div class="verdict-action-text">${a.action}</div></div></div><div class="verdict-conf"><span class="conf-dot ${confDotClass(a.conf)}"></span><span class="conf-label ${confLabelClass(a.conf)}">${a.confLabel}</span><span>· ${a.confDetail}</span></div></div><div class="grad-line"></div><div><div class="section-label">5-metric scorecard · vs ad-set average · ${a.market}</div><div class="metrics-grid">${renderMetrics(a.metrics)}</div></div><div class="grad-line"></div><div class="diag-block"><div class="section-label">Diagnostic checks</div>${diagHtml}</div>`;}
+function coverageGrid(k){const{label,dims,mkts,cells}=COVERAGE[k];const hdrs=mkts.map(m=>`<div class="cov-mkt-label">${m}</div>`).join('');const rows=dims.map(d=>`<div class="cov-dim-label">${d}</div>${mkts.map(m=>`<div class="cov-cell ${cells[d][m].c}">${cells[d][m].v}</div>`).join('')}`).join('');return `<div class="cov-lens"><div class="cov-lens-head"><span class="cov-lens-label">${label}</span></div><div class="cov-grid" style="grid-template-columns:120px repeat(${mkts.length},1fr);"><div></div>${hdrs}${rows}</div></div>`;}
+function renderCampaignPatterns(id){const cs=CS[id];const trackCol=(label,data,pillCls)=>{if(!data)return `<div class="track-col absent"><div class="track-col-head"><span class="tpill ${pillCls}" style="font-size:10px;">${label}</span></div><div style="font-size:11px;color:var(--text-label);">No assets in this set</div></div>`;return `<div class="track-col"><div class="track-col-head"><span class="tpill ${pillCls}" style="font-size:10px;">${label}</span><span class="asset-id-tag">${data.grade}</span></div><div class="track-metric-row"><span class="track-m-label">Hook Rate</span><span class="track-m-val">${data.hookRate}</span></div><div class="track-metric-row"><span class="track-m-label">Hold Rate</span><span class="track-m-val">${data.holdRate}</span></div><div class="track-metric-row"><span class="track-m-label">CTR</span><span class="track-m-val">${data.ctr}</span></div><div class="track-metric-row"><span class="track-m-label">CPA</span><span class="track-m-val">${data.cpa}</span></div></div>`;};document.getElementById('campaign-diag-panel').innerHTML=`<div><div class="diag-asset-label">Ad-set analysis</div><div class="diag-asset-name">'${cs.name}'</div><div class="diag-asset-meta"><span class="mkt" style="font-size:11px;">${cs.market}</span><span class="asset-id-tag">${cs.assets.length} asset${cs.assets.length>1?'s':''}</span></div></div><div class="panel-tabs"><button class="ptab on" onclick="switchPanelTab('patterns')" aria-pressed="true">Patterns</button><button class="ptab" onclick="switchPanelTab('coverage')" aria-pressed="false">Coverage Map</button></div><div id="panel-patterns"><div class="section-label" style="margin-bottom:.55rem;">Campaign drivers</div><div class="perf-drivers" style="margin-bottom:.85rem;"><div class="pd-finding">${cs.summary}</div></div><div class="section-label" style="margin-bottom:.55rem;">Recommended actions</div><div class="action-list" style="margin-bottom:.9rem;">${cs.actions.map(a=>`<div class="action-item">${a}</div>`).join('')}</div><div class="grad-line" style="margin-bottom:.9rem;"></div><div class="section-label" style="margin-bottom:.65rem;">Track health · UGC vs Polished · ${cs.market}</div><div class="track-comparison">${trackCol('UGC',cs.trackHealth.ugc,'tugc')}${trackCol('Polished',cs.trackHealth.polished,'tpol')}</div><div class="grad-line" style="margin:.9rem 0;"></div><div class="section-label" style="margin-bottom:.65rem;">Hook type patterns</div><div class="pattern-section">${patternCards(cs.hookPatterns)}</div><div class="grad-line" style="margin:.9rem 0;"></div><div class="section-label" style="margin-bottom:.65rem;">Narrative structure patterns</div><div class="pattern-section">${patternCards(cs.narrativePatterns)}</div></div><div id="panel-coverage" style="display:none;"><div class="section-label" style="margin-bottom:.75rem;">Coverage Map · Dermacal · All Markets</div><div class="cov-section">${coverageGrid('hookType')}${coverageGrid('persona')}${coverageGrid('register')}</div><div class="cov-persona-key"><div class="pd-label" style="margin-bottom:.25rem;">Personas · Dermacal</div><div class="cov-persona-row"><strong>The Flare-Up Sufferer</strong> · Solution-aware · Rosacea / eczema / psoriasis, chronic, seeks control</div><div class="cov-persona-row"><strong>The Newly Symptomatic</strong> · Problem-aware · First symptoms, anxious, researching</div><div class="cov-persona-row"><strong>The Caregiver</strong> · Problem-aware · Parent of child with eczema</div></div></div>`;}
+function switchPanelTab(tab){document.querySelectorAll('.ptab').forEach((t,i)=>{const active=(i===0&&tab==='patterns')||(i===1&&tab==='coverage');t.classList.toggle('on',active);t.setAttribute('aria-pressed',active);});document.getElementById('panel-patterns').style.display=tab==='patterns'?'':'none';document.getElementById('panel-coverage').style.display=tab==='coverage'?'':'none';}
+function selectCampaign(el,id){document.querySelectorAll('#campaign-view .asset-item').forEach(i=>{i.classList.remove('sel');i.setAttribute('aria-selected','false');});el.classList.add('sel');el.setAttribute('aria-selected','true');renderCampaignPatterns(id);}
+function keySelectCampaign(e,el,id){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectCampaign(el,id);}}
+function selectAsset(el,id){document.querySelectorAll('#asset-view .asset-item').forEach(i=>{i.classList.remove('sel');i.setAttribute('aria-selected','false');});el.classList.add('sel');el.setAttribute('aria-selected','true');renderDiag(id);}
+function keySelect(e,el,id){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectAsset(el,id);}}
+function switchView(v){document.getElementById('vt-asset').classList.toggle('on',v==='asset');document.getElementById('vt-campaign').classList.toggle('on',v==='campaign');document.getElementById('vt-asset').setAttribute('aria-pressed',v==='asset');document.getElementById('vt-campaign').setAttribute('aria-pressed',v==='campaign');document.getElementById('asset-view').style.display=v==='asset'?'flex':'none';document.getElementById('campaign-view').style.display=v==='campaign'?'flex':'none';document.getElementById('col-h-left-text').textContent=v==='asset'?'Assets':'Ad-sets';}
+function filterByMarket(){const active=[...document.querySelectorAll('.market-pill.on')].map(el=>el.textContent.trim());['#asset-view .asset-item','#campaign-view .asset-item'].forEach(sel=>{document.querySelectorAll(sel).forEach(item=>{const mkt=item.dataset.market;item.style.display=(!mkt||active.includes(mkt))?'':'none';});});}
+function toggleMarket(el){const on=el.classList.toggle('on');el.setAttribute('aria-pressed',on?'true':'false');filterByMarket();}
+
+renderDiag('a1');
+renderCampaignPatterns('cs1');
+renderScript('pas');
+</script>
+</body>
+</html>
